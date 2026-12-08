@@ -26,6 +26,17 @@ export default defineConfig({
       },
     },
   },
+  // npm run preview 托管构建产物时同样把 /api 转发到后端，避免只起前端构建产物时接口 404。
+  preview: {
+    host: '127.0.0.1',
+    port: 4173,
+    proxy: {
+      '/api': {
+        target: proxyTarget,
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,

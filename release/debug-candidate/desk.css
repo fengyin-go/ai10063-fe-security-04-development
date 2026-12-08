@@ -1,0 +1,154 @@
+/* @release-version: DEBUG-ONLY 静态交付候选版本标记 */
+:root {
+  color-scheme: light;
+  --ink: #182d31;
+  --muted: #4d6367;
+  --line: #ccdad7;
+  --accent: #166554;
+  font:
+    16px/1.6 "Inter",
+    "PingFang SC",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #f1f5f1;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(18px, 5vw, 66px) clamp(16px, 4vw, 40px) 60px;
+}
+header {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+header a {
+  float: right;
+}
+h1 {
+  font-size: clamp(26px, 5vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 15px;
+}
+p {
+  margin: 0.4em 0;
+}
+header p,
+small {
+  color: var(--muted);
+}
+section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  margin: 16px 0;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #8caaa3;
+  border-radius: 7px;
+  padding: 10px 12px;
+  font: inherit;
+  background: white;
+  color: var(--ink);
+}
+textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+button {
+  padding: 10px 15px;
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 44px;
+}
+button.secondary {
+  background: #edf2ef;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+button:disabled {
+  opacity: 0.55;
+}
+a {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid #bc7223;
+  outline-offset: 3px;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+article {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+article:first-child {
+  border: 0;
+}
+output {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+output:empty {
+  display: none;
+}
+output.error {
+  color: #a22b28;
+}
+details {
+  margin: 14px 0;
+}
+summary {
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  header a {
+    float: none;
+    display: block;
+    margin-bottom: 12px;
+  }
+  section {
+    border-radius: 12px;
+  }
+  .controls > button {
+    flex-grow: 1;
+  }
+}
+body {
+  --accent: #574683;
+  background: #f4f1f6;
+}

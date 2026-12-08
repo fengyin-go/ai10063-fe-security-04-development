@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<!-- @release-version: V3.0 -->
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#166554"><title>AI 智能合同审查台</title><link rel="stylesheet" href="./desk.css">
+</head><body><main><header><a href="/contract">业务模块</a><h1>AI 智能合同审查台</h1><p>输入一条反馈，核对相近样本，复核后用于后续分类。</p></header>
+<output id="status" aria-live="polite"></output><section>
+  <h2>分析反馈</h2>
+  <form id="form">
+    <label
+      >用户原文<textarea
+        id="message"
+        minlength="2"
+        maxlength="1500"
+        required
+        placeholder="例如：登录页面收不到验证码"
+      ></textarea></label
+    ><button>预测主题</button>
+  </form>
+</section>
+<section id="result" hidden>
+  <h2>本条判断</h2>
+  <p id="prediction"></p>
+  <p id="example"></p>
+  <form id="review">
+    <label>人工确认的主题<select id="label"></select></label
+    ><button>保存复核</button>
+  </form>
+</section>
+<section>
+  <h2>近期反馈</h2>
+  <div id="items"></div>
+</section>
+</main><script type="module" src="./main.js"></script></body></html>

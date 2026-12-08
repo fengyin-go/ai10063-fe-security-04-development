@@ -15,6 +15,8 @@
       </div>
     </header>
 
+    <ReleaseAcceptancePanel v-if="meta.key === 'release_mgmt'" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -103,6 +105,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import ReleaseAcceptancePanel from '@/views/ReleaseAcceptancePanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()

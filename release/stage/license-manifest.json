@@ -1,0 +1,36 @@
+{
+  "version": "V3.0",
+  "license": "Apache-2.0",
+  "generated_by": "app.delivery.fixtures",
+  "assets": [
+    {
+      "path": "index.html",
+      "sha256": "93c38947187c8be3637eb4d49b761eba14cdbab8d73d83534979100bd603a0b2",
+      "license": "Apache-2.0",
+      "public": true
+    },
+    {
+      "path": "desk.css",
+      "sha256": "7c4145a1a0acea4341184f12ff434d46bd877a723b4470bdd6ff228b0612f1c9",
+      "license": "Apache-2.0",
+      "public": true
+    },
+    {
+      "path": "main.js",
+      "sha256": "bdf30e6a4fce5b7ee8a78cfabcfe4c25c35d3c503698319c295ce7ee514a8ecb",
+      "license": "Apache-2.0",
+      "public": true
+    },
+    {
+      "path": "client.js",
+      "sha256": "0494497accf33f0b8a43f65909e57ef194a6dfe8502e3101615f35b168413317",
+      "license": "Apache-2.0",
+      "public": true
+    }
+  ],
+  "debug_materials": [
+    "internal-debug/main.debug.js",
+    "internal-debug/main.js.map"
+  ],
+  "note": "仅 assets 中列出的文件允许公开；internal-debug 下为内部调试资料，不得进入浏览器响应。"
+}

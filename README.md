@@ -46,6 +46,27 @@ npm run dev
 前端默认监听 `http://127.0.0.1:5173/`，dev server 不会自动打开浏览器，
 需要自己访问。`/api` 由 vite 代理到后端 `http://127.0.0.1:8000`。
 
+### 静态交付验收（版本发布审批新增）
+
+版本发布页（`/release_mgmt`）内置「静态交付验收」面板：对同一资产分别实测
+普通版（`identity`）与压缩版（`gzip` 副本），核对解压字节与候选摘要、
+许可清单，并扫描调试源码；两种响应都属于本次候选且无调试源码才允许放行。
+缓存按 `(资产, 编码)` 保存两份表示并留档下游字节摘要，支持回滚冲突、
+迟到回执回查与回滚单逐入口核验。完整接口与剧情说明见
+[`backend/DELIVERY_ACCEPTANCE.md`](backend/DELIVERY_ACCEPTANCE.md)。
+
+一键自检（后端启动后，在 `backend/` 下）：
+
+```bash
+.venv/bin/python -m app.delivery.fixtures     # 生成 /workspace/release 演示版本树
+.venv/bin/python -m app.delivery.scenario     # 54 项端到端断言（换人压缩副本、缓存回滚、迟到回执、调试红线）
+.venv/bin/python -m pytest tests/ -q          # 单元/集成测试
+```
+
+本地静态工作台入口：`http://127.0.0.1:5173/desk/index.html`
+（后端在 `frontend/public/desk` 存在时也挂载 `http://127.0.0.1:8000/desk/`），
+页面通过 `/api/triage/recent` 展示反馈记录。
+
 ## 业务模块
 
 | 模块 | 目录 | 业务对象 | 主要字段 |
